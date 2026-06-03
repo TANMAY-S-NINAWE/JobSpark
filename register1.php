@@ -29,6 +29,21 @@
     .nav-links a:hover { color: var(--text); background: var(--surface); }
     .nav-links .btn-nav { background: var(--accent); color: #0b0f1a; font-weight: 600; padding: 0.45rem 1.1rem; }
     .nav-links .btn-nav:hover { background: #f5b840; }
+    .nav-toggle { display: none; border: none; background: transparent; cursor: pointer; width: 42px; height: 42px; align-items: center; justify-content: center; padding: 0; }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 999px; position: relative; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+    .nav-toggle span::before { top: -7px; }
+    .nav-toggle span::after { top: 7px; }
+    .nav-toggle.open span { background: transparent; }
+    .nav-toggle.open span::before { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span::after { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 900px) {
+      .nav-toggle { display: flex; }
+      .nav-links { display: none; width: 100%; flex-direction: column; gap: 0.5rem; background: rgba(11,15,26,0.98); padding: 1rem; border-radius: 0 0 18px 18px; margin-top: 0.75rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; text-align: center; }
+      nav { flex-wrap: wrap; justify-content: space-between; }
+    }
     .page { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 68px); padding: 3rem 1.5rem; }
     .auth-wrap { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.5); animation: fadeUp 0.6s ease both; }
     @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
@@ -91,18 +106,29 @@
   font-size: 12px;
   color: #6b7280;
 }
-  </style>
+    @media (max-width: 700px) {
+      .page { padding: 2rem 1rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; width: 100%; }
+      .auth-right { padding: 2rem; }
+      .auth-left { display: none; }
+      .btn-submit { width: 100%; }
+      .form-group input { padding: 0.85rem; }
+    }
+    @media (max-width: 500px) {
+      .nav-links a { flex: 1 1 100%; text-align: center; }
+    }  </style>
 </head>
 <body>
 <header>
   <nav>
-    <a href="index.html" class="nav-logo">Job<span>Spark</span></a>
+    <a href="index.php" class="nav-logo">Job<span>Spark</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation"><span></span></button>
     <div class="nav-links">
       <a href="jobs.php">Jobs</a>
-      <a href="post-job.html">Post Job</a>
+      <a href="post-job1.php">Post Job</a>
       <a href="dashboard.php">Dashboard</a>
-      <a href="login.html">Login</a>
-      <a href="register.html" class="btn-nav">Register</a>
+      <a href="login1.php">Login</a>
+      <a href="register1.php" class="btn-nav">Register</a>
     </div>
   </nav>
 </header>
@@ -124,25 +150,24 @@
     </div>
     <div class="auth-right">
       <h3>Create Account</h3>
-      <p>Already have an account? <a href="login.html" style="color:var(--accent)">Sign in →</a></p>
-      <form action="../backend/register.php" method="POST">
+      <p>Already have an account? <a href="login1.php" style="color:var(--accent)">Sign in →</a></p>
+      <form action="register.php" method="POST">
         <div class="form-group">
           <label>Full Name</label>
           <input type="text" name="username" placeholder="Enter Your Name" required>
         </div>
         <div class="form-group">
-          <label for="email" style="color:#9ca3af; font-size:13px;">
-    EMAIL
-</label>
-
-<input 
-    type="email" 
-    id="email" 
-    name="email"
-    placeholder="Enter your email address"
-    required
->
+          <label>Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
         </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" name="phone" placeholder="Enter your mobile number">
+        </div>
+        <div class="form-group">
+  <label>Education</label>
+  <input type="text" name="education" placeholder="Add your degrees, certifications, colleges, and training." style="height: 80px;">
+</div>
         <div class="form-group" style="position:relative;">
   <label>Password</label>
 
@@ -157,7 +182,7 @@
         <p class="terms">By registering, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
         <button type="submit" class="btn-submit">Create Account →</button>
       </form>
-      <div class="auth-footer">Already have an account? <a href="login.html">Sign in here</a></div>
+      <div class="auth-footer">Already have an account? <a href="login1.php">Sign in here</a></div>
     </div>
   </div>
 </div>
@@ -192,6 +217,28 @@ function togglePassword() {
     eye.textContent = "👁️";
   }
 }
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("error") === "email_exists") {
+  alert("❌ This email is already registered. Please use another email.");
+}
+
+function initMobileNav() {
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    links.classList.toggle('open');
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('nav')) {
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+    }
+  });
+}
+initMobileNav();
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <?php
-require_once '../backend/auth.php'; // if this already starts session, no need again
+require_once 'auth.php'; // if this already starts session, no need again
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -7,29 +7,29 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // 🔒 Check login (only once)
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.html");
+    header("Location: login1.php");
     exit();
 }
 
-require_once '../backend/db.php';
+require_once 'db.php';
 
 $user_id = $_SESSION['user_id'];
 
-// ✅ Applications Sent
+//  Applications Sent
 $stmt = $pdo->prepare("SELECT COUNT(*) FROM applications WHERE user_id=?");
 $stmt->execute([$user_id]);
 $applicationsCount = $stmt->fetchColumn();
 
-// ✅ Jobs Available
+//  Jobs Available
 $stmt = $pdo->query("SELECT COUNT(*) FROM jobs");
 $jobsCount = $stmt->fetchColumn();
 
-// ✅ Saved Jobs
-$stmt = $pdo->prepare("SELECT COUNT(*) FROM saved_jobs WHERE user_id=?");
-$stmt->execute([$user_id]);
-$savedJobsCount = $stmt->fetchColumn();
+//  Saved Jobs
+// $stmt = $pdo->prepare("SELECT COUNT(*) FROM saved_jobs WHERE user_id=?");
+// $stmt->execute([$user_id]);
+// $savedJobsCount = $stmt->fetchColumn();
 
-// ✅ Profile Views
+// Profile Views
 $stmt = $pdo->prepare("SELECT views FROM users WHERE id=?");
 $stmt->execute([$user_id]);
 $views = $stmt->fetchColumn() ?? 0;
@@ -74,6 +74,14 @@ $education = $stmt->fetchColumn();
     .nav-logo span { color: var(--text); }
     .nav-links { display: flex; align-items: center; gap: 0.3rem; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; padding: 0.45rem 0.85rem; border-radius: 8px; transition: color 0.2s, background 0.2s; }
+    .nav-toggle { display: none; border: none; background: transparent; cursor: pointer; width: 42px; height: 42px; align-items: center; justify-content: center; padding: 0; }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 999px; position: relative; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+    .nav-toggle span::before { top: -7px; }
+    .nav-toggle span::after { top: 7px; }
+    .nav-toggle.open span { background: transparent; }
+    .nav-toggle.open span::before { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span::after { transform: translateY(-7px) rotate(-45deg); }
     .nav-links a:hover { color: var(--text); background: var(--surface); }
     .nav-links .btn-logout { background: rgba(255,92,92,0.1); color: #ff5c5c; border: 1px solid rgba(255,92,92,0.3); border-radius: 8px; padding: 0.45rem 1rem; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: all 0.2s; }
     .nav-links .btn-logout:hover { background: rgba(255,92,92,0.2); }
@@ -95,7 +103,7 @@ $education = $stmt->fetchColumn();
     .dash-main { margin: 0%; }
     @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
     /* STATS */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
     .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; animation: fadeUp 0.4s ease both; position: relative; overflow: hidden; }
     .stat-card::after { content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px; border-radius: 50%; opacity: 0.06; transform: translate(20px, -20px); }
     .stat-card:nth-child(1)::after { background: var(--accent); }
@@ -127,13 +135,16 @@ $education = $stmt->fetchColumn();
     .status-rejected { background: rgba(255,92,92,0.12); color: #ff5c5c; border: 1px solid rgba(255,92,92,0.3); }
     .status-accepted { background: rgba(45,212,160,0.12); color: var(--green); border: 1px solid rgba(45,212,160,0.3); }
     /* JOBS TABLE */
-    .jobs-table { width: 100%; border-collapse: collapse; }
+    .jobs-table { width: 100%; border-collapse: collapse; min-width: 680px; }
     .jobs-table th { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
     .jobs-table td { font-size: 0.88rem; padding: 0.9rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--muted); }
     .jobs-table td:first-child { color: var(--text); font-weight: 500; }
     .jobs-table tr:last-child td { border-bottom: none; }
     .jobs-table tr:hover td { background: var(--card-hover); }
     .salary-cell { color: var(--accent) !important; font-weight: 600 !important; }
+    .table-wrapper { overflow-x: auto; width: 100%; }
+    .table-wrapper::-webkit-scrollbar { height: 8px; }
+    .table-wrapper::-webkit-scrollbar-thumb { background: rgba(138,147,168,0.24); border-radius: 999px; }
     /* QUICK LINKS */
     .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .quick-link { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.2rem; text-decoration: none; color: var(--text); transition: all 0.2s; display: flex; align-items: center; gap: 0.9rem; }
@@ -141,73 +152,50 @@ $education = $stmt->fetchColumn();
     .quick-link-icon { font-size: 1.5rem; }
     .quick-link-text strong { display: block; font-size: 0.92rem; margin-bottom: 0.15rem; }
     .quick-link-text span { font-size: 0.78rem; color: var(--muted); }
-    @media (max-width: 1000px) { .dash-layout { grid-template-columns: 1fr; } .dash-sidebar { position: static; } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 500px) { .stats-grid { grid-template-columns: 1fr; } .quick-links { grid-template-columns: 1fr; } }
-.footer {
-  background: #0b0f1a;
-  color: #8a93a8;
-  padding: 50px 20px 20px;
-  border-top: 1px solid #2a3450;
-}
-
-.footer-container {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 30px;
-}
-
-.footer-col h3 {
-  color: #fff;
-  margin-bottom: 15px;
-  font-size: 16px;
-}
-
-.footer-col ul {
-  list-style: none;
-}
-
-.footer-col ul li {
-  margin-bottom: 8px;
-}
-
-.footer-col ul li a {
-  text-decoration: none;
-  color: #8a93a8;
-  font-size: 14px;
-  transition: 0.3s;
-}
-
-.footer-col ul li a:hover {
-  color: #f4a623;
-}
-
-.logo {
-  color: #f4a623;
-  font-family: 'Playfair Display', serif;
-}
-
-.logo span {
-  color: #fff;
-}
-
-.footer-bottom {
-  text-align: center;
-  margin-top: 30px;
-  border-top: 1px solid #2a3450;
-  padding-top: 15px;
-  font-size: 14px;
-}
-
-
-.user-role {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-bottom: 0.6rem;
-}
-
-
+    .page-heading { max-width: 1300px; margin: 1.5rem auto 0; padding: 0 2rem; }
+    .page-heading h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--text); margin-bottom: 0.35rem; line-height: 1.1; }
+    .page-heading p { color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+    @media (max-width: 1000px) {
+      .dash-layout { grid-template-columns: 1fr; }
+      .dash-sidebar { position: static; width: 100%; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .table-wrapper { margin-bottom: 1rem; }
+      .page-heading { padding: 0 1.5rem; }
+      .dash-layout { padding: 2rem 1.5rem 4rem; }
+    }
+    @media (max-width: 760px) {
+      .dash-layout { padding: 1.5rem 1rem 3.5rem; gap: 1.5rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .quick-links { grid-template-columns: 1fr; }
+      .dash-section { padding: 1.25rem; }
+      .dash-section-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .jobs-table th, .jobs-table td { padding: 0.75rem 0.6rem; }
+      .user-card { padding: 1.25rem; }
+    }
+    @media (max-width: 560px) {
+      .nav-toggle { display: flex; }
+      nav { padding: 1rem; flex-wrap: wrap; justify-content: center; gap: 0.75rem; height: auto; }
+      .nav-links { display: none; width: 100%; flex-direction: column; gap: 0.5rem; background: rgba(11,15,26,0.95); padding: 1rem; border-radius: 0 0 18px 18px; margin-top: 0.75rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; text-align: center; margin-left: 0; }
+      .dash-layout { padding: 1rem 0.75rem 3rem; gap: 1rem; }
+      .dash-section { padding: 1rem;width: 44vh; }
+      .stats-grid { gap: 0.75rem; }
+      .view-all { white-space: nowrap; }
+      .footer { padding: 30px 1rem 20px; }
+    }
+    .footer { background: #0b0f1a; color: #8a93a8; padding: 50px 20px 20px; border-top: 1px solid #2a3450; }
+    .footer-container { max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; }
+    @media (max-width: 720px) { .footer-container { grid-template-columns: 1fr; gap: 1.5rem; } }
+    .footer-col h3 { color: #fff; margin-bottom: 15px; font-size: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { text-decoration: none; color: #8a93a8; font-size: 14px; transition: 0.3s; }
+    .footer-col ul li a:hover { color: #f4a623; }
+    .logo { color: #f4a623; font-family: 'Playfair Display', serif; }
+    .logo span { color: #fff; }
+    .footer-bottom { text-align: center; margin-top: 30px; border-top: 1px solid #2a3450; padding-top: 15px; font-size: 14px; }
+    .user-role { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
   </style>
 </head>
 <body>
@@ -216,12 +204,13 @@ $education = $stmt->fetchColumn();
 </h2> -->
 <header>
   <nav>
-    <a href="index.html" class="nav-logo">Job<span>Spark</span></a>
+    <a href="index.php" class="nav-logo">Job<span>Spark</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation"><span></span></button>
     <div class="nav-links">
-      <a href="index.html">Home</a>
+      <a href="index.php">Home</a>
       <a href="jobs.php">Jobs</a>
-      <a href="post-job.html">Post Job</a>
-       <a href="../backend/logout.php" class="dash-nav-item" style="color:#ff5c5c">
+      <a href="post-job1.php">Post Job</a>
+      <a href="logout.php" class="dash-nav-item" style="color:#ff5c5c">
         🚪 Logout
       </a>
     </div>
@@ -230,16 +219,10 @@ $education = $stmt->fetchColumn();
 
 
 
-<h2>
- Welcome 
- <?php echo isset($_SESSION['username']) ? $_SESSION['username'] : 'User'; ?> 👋
-</h2>
-<!-- ✅ Welcome Message (correct place) -->
-<div style="padding:20px;">
-  <!-- <h2>
- Welcome <?php echo $_SESSION['email']; ?> 👋
-</h2> -->
-</div>
+<section class="page-heading">
+  <h1>Welcome <?php echo isset($_SESSION['username']) ? htmlspecialchars($_SESSION['username']) : 'User'; ?> 👋</h1>
+  <p>See your application activity, explore top jobs, and keep your profile ready for the next opportunity.</p>
+</section>
 
 <div class="dash-layout">
   <!-- SIDEBAR -->
@@ -262,10 +245,10 @@ $education = $stmt->fetchColumn();
       <a href="#" class="dash-nav-item active"><span class="nav-icon">📊</span> Overview</a>
       <a href="jobs.php" class="dash-nav-item"><span class="nav-icon">💼</span> Browse Jobs</a>
       <a href="#" class="dash-nav-item"><span class="nav-icon">📩</span> My Applications</a>
-      <a href="post-job.html" class="dash-nav-item"><span class="nav-icon">➕</span> Post a Job</a>
+      <a href="post-job1.php" class="dash-nav-item"><span class="nav-icon">➕</span> Post a Job</a>
       <a href="#" class="dash-nav-item"><span class="nav-icon">👤</span> My Profile</a>
       <a href="#" class="dash-nav-item"><span class="nav-icon">🔔</span> Notifications</a>
-      <a href="login.html" class="dash-nav-item" style="color:#ff5c5c"><span class="nav-icon">🚪</span> Logout</a>
+      <a href="login1.php" class="dash-nav-item" style="color:#ff5c5c"><span class="nav-icon">🚪</span> Logout</a>
     </nav> -->
   </aside>
 
@@ -285,12 +268,12 @@ $education = $stmt->fetchColumn();
     <div class="stat-value"><?= $jobsCount ?></div>
     <div class="stat-label">Jobs Available</div>
   </div>
-
+<!-- 
   <div class="stat-card" style="animation-delay:0.1s">
     <div class="stat-icon">👁️</div>
     <div class="stat-value"><?= $views ?></div>
     <div class="stat-label">Profile Views</div>
-  </div>
+  </div> -->
 <!-- 
   <div class="stat-card" style="animation-delay:0.15s">
     <div class="stat-icon">⭐</div>
@@ -334,14 +317,16 @@ $education = $stmt->fetchColumn();
         <h2 class="dash-section-title">Recommended Jobs</h2>
         <a href="jobs.php" class="view-all">View all →</a>
       </div>
-      <table class="jobs-table">
-        <thead>
-          <tr><th>Position</th><th>Company</th><th>Location</th><th>Salary</th><th>Action</th></tr>
-        </thead>
-        <tbody id="recommendedJobs">
-          <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--muted)">Loading...</td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrapper">
+        <table class="jobs-table">
+          <thead>
+            <tr><th>Position</th><th>Company</th><th>Location</th><th>Salary</th><th>Action</th></tr>
+          </thead>
+          <tbody id="recommendedJobs">
+            <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--muted)">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- QUICK ACTIONS -->
@@ -351,9 +336,9 @@ $education = $stmt->fetchColumn();
       </div>
       <div class="quick-links">
         <a href="jobs.php" class="quick-link"><span class="quick-link-icon">🔍</span><div class="quick-link-text"><strong>Browse All Jobs</strong><span>Explore 50+ openings</span></div></a>
-        <a href="post-job.html" class="quick-link"><span class="quick-link-icon">📢</span><div class="quick-link-text"><strong>Post a Job</strong><span>Hire top talent</span></div></a>
+        <a href="post-job1.php" class="quick-link"><span class="quick-link-icon">📢</span><div class="quick-link-text"><strong>Post a Job</strong><span>Hire top talent</span></div></a>
         <a href="edit-profile.php" class="quick-link"><span class="quick-link-icon">👤</span><div class="quick-link-text"><strong class="">Edit Profile</strong><span>Update your details</span></div></a>
-        <a href="#" class="quick-link"><span class="quick-link-icon">📩</span><div class="quick-link-text"><strong>My Applications</strong><span>Track your progress</span></div></a>
+        <a href="my-applications.php" class="quick-link"><span class="quick-link-icon">📩</span><div class="quick-link-text"><strong>My Applications</strong><span>Track your progress</span></div></a>
       </div>
     </div>
   </main>
@@ -395,10 +380,10 @@ $education = $stmt->fetchColumn();
     <div class="footer-col">
       <h3>Company</h3>
       <ul>
-        <li><a href="about_us.html">About Us</a></li>
-        <li><a href="Careers.html">Careers</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="post-job.html">Post a Job</a></li>
+        <li><a href="about_us1.php">About Us</a></li>
+        <li><a href="Careers1.php">Careers</a></li>
+        <li><a href="contact1.php">Contact</a></li>
+        <li><a href="post-job1.php">Post a Job</a></li>
       </ul>
     </div>
 
@@ -406,8 +391,8 @@ $education = $stmt->fetchColumn();
     <div class="footer-col">
       <h3>Legal</h3>
       <ul>
-        <li><a href="privacy_policy.html">Privacy Policy</a></li>
-        <li><a href="Terms&Conditions.html">Terms & Conditions</a></li>
+        <li><a href="privacy_policy1.php">Privacy Policy</a></li>
+        <li><a href="Terms&Conditions1.php">Terms & Conditions</a></li>
       </ul>
     </div>
 
@@ -440,7 +425,7 @@ function getInitials(c) {
 
 async function loadDashboard() {
   try {
-    const res = await fetch('http://localhost/jobproject/backend/get_jobs.php');
+    const res = await fetch('get_jobs.php');
 
     const jobs = await res.json(); // ✅ THIS LINE WAS MISSING
 
@@ -486,7 +471,20 @@ async function loadDashboard() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", loadDashboard);
+document.addEventListener("DOMContentLoaded", () => { loadDashboard(); initMobileNav(); });
+
+function initMobileNav() {
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    links.classList.toggle('open');
+  });
+}
+window.addEventListener("beforeunload", function () {
+    navigator.sendBeacon("logout.php");
+});
 </script>
 
 </body>

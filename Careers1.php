@@ -49,7 +49,23 @@ nav a{
   text-decoration:none;
   margin-left:15px;
 }
-nav a:hover{color:#fff;}
+    .nav-links { display: flex; align-items: center; gap: 0.75rem; }
+    nav a:hover{color:#fff;}
+    .nav-toggle { display: none; border: none; background: transparent; cursor: pointer; width: 42px; height: 42px; align-items: center; justify-content: center; padding: 0; }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 999px; position: relative; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+    .nav-toggle span::before { top: -7px; }
+    .nav-toggle span::after { top: 7px; }
+    .nav-toggle.open span { background: transparent; }
+    .nav-toggle.open span::before { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span::after { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 900px) {
+      .nav-toggle { display: flex; }
+      .nav-links { display: none; width: 100%; flex-direction: column; gap: 0.5rem; background: rgba(11,15,26,0.98); padding: 1rem; border-radius: 0 0 18px 18px; margin-top: 0.75rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; text-align: center; margin-left: 0; }
+      nav { flex-wrap: wrap; justify-content: space-between; }
+    }
 
 /* HERO */
 .hero{
@@ -141,6 +157,19 @@ footer a{
 }
 footer a:hover{color:var(--accent);}
 
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+  nav { flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 0 1rem; }
+  .nav-links { flex-wrap: wrap; justify-content: center; width: 100%; }
+  .hero { padding: 40px 20px; }
+  .container { padding: 15px; }
+  .jobs { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.6rem; }
+}
+
 </style>
 </head>
 
@@ -149,10 +178,11 @@ footer a:hover{color:var(--accent);}
 <header>
   <nav>
     <div class="logo">Job<span>Spark</span></div>
-    <div>
-      <a href="index.html">Home</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation"><span></span></button>
+    <div class="nav-links">
+      <a href="index.php">Home</a>
       <a href="jobs.php">Jobs</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact1.php">Contact</a>
     </div>
   </nav>
 </header>
@@ -207,11 +237,23 @@ footer a:hover{color:var(--accent);}
 </div>
 
 <footer>
-  <a href="about.html">About Us</a>
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms</a>
+  <a href="about1.php">About Us</a>
+  <a href="privacy1.php">Privacy Policy</a>
+  <a href="terms1.php">Terms</a>
   <p>© 2026 JobSpark. All rights reserved.</p>
 </footer>
+<script>
+  function initMobileNav() {
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    if (!toggle || !links) return;
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      links.classList.toggle('open');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', initMobileNav);
+</script>
 
 </body>
 </html>

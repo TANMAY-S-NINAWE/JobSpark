@@ -2,6 +2,6 @@
 session_start();
 session_destroy();
 
-header("Location: ../frontend/login.html");
+header("Location: login1.php");
 exit();
 ?>

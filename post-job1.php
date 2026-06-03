@@ -159,7 +159,7 @@
           transform: translateY(0);
         }
       }
-      /* FORM CARD */
+      /* form card */
       .form-card {
         background: var(--card);
         border: 1px solid var(--border);
@@ -238,7 +238,7 @@
       .form-group select option {
         background: var(--surface);
       }
-      /* PREVIEW */
+      /* preview live */
       .preview-card {
         background: var(--surface);
         border: 1px solid var(--border);
@@ -269,7 +269,7 @@
         color: var(--accent);
         margin-top: 0.6rem;
       }
-      /* SUBMIT */
+      /* submit */
       .form-submit {
         display: flex;
         gap: 1rem;
@@ -336,19 +336,202 @@
           width: 100%;
         }
       }
+
+      @media (max-width: 900px) {
+.nav-toggle { display: flex; }
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--text);
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  position: relative;
+  transform-origin: center;
+}
+/* Animation to "X" */
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-20px); /* Slides the middle bar out */
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+
+
+
+
+nav { flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 0 1rem; height: auto; }
+        .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--surface);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+    border-left: 1px solid var(--border);
+    visibility: hidden; /* Prevent tabbing through hidden links */
+  }
+
+  .nav-links.open {
+    right: 0;
+    visibility: visible;
+  }
+        .nav-links a { width: 100%; text-align: center; margin-left: 0; }
+        .page { padding: 2rem 1rem; }
+        .form-card { padding: 1.5rem; }
+        .form-row { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 600px) {
+        .page-header { padding: 1.5rem 0 1rem; }
+      }
+
+
+/* HAMBURGER BUTTON */
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  position: relative;
+  border-radius: 2px;
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  left: 0;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.nav-toggle span::before {
+  top: -6px;
+}
+
+.nav-toggle span::after {
+  top: 6px;
+}
+
+/* OPEN → X ANIMATION */
+.nav-toggle.open span {
+  background: transparent;
+}
+
+.nav-toggle.open span::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.nav-toggle.open span::after {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+/* MOBILE MENU */
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--surface);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transition: right 0.4s ease;
+    border-left: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+  }
+}
+.nav-close {
+  display: none;
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: var(--border);
+  border: none;
+  color: var(--text);
+  font-size: 1.1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.nav-close:hover { background: var(--accent); color: #0b0f1a; }
+@media (max-width: 900px) {
+  .nav-close { display: flex; }
+}
+
+
+
     </style>
   </head>
   <body>
     <header>
       <nav>
-        <a href="index.html" class="nav-logo">Job<span>Spark</span></a>
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="jobs.php">Jobs</a>
-          <a href="dashboard.php">Dashboard</a>
-          <a href="login.html">Login</a>
-          <a href="register.html" class="btn-nav">Register</a>
-        </div>
+        <a href="index.php" class="nav-logo">Job<span>Spark</span></a>
+       <!-- HAMBURGER BUTTON -->
+<button class="nav-toggle" type="button" aria-label="Toggle navigation">
+  <span></span>
+</button>
+
+
+<!--nav-->
+<div class="nav-links">
+  <button class="nav-close" type="button" aria-label="Close navigation">✕</button>
+  <a href="index.php">Home</a>
+  <a href="jobs.php">Jobs</a>
+  <a href="dashboard.php">Dashboard</a>
+  <a href="login1.php">Login</a>
+  <a href="register1.php" class="btn-nav">Register</a>
+</div>
       </nav>
     </header>
 
@@ -369,11 +552,11 @@
 
         <form
           id="postJobForm"
-          action="../backend/post_job.php"
+          action="post_job.php"
           method="POST"
           onsubmit="handleSubmit(event)"
         >
-          <!-- BASIC INFO -->
+          <!-- basic info -->
           <div class="form-section">
             <div class="section-label">📋 Basic Information</div>
             <div class="form-row">
@@ -424,7 +607,7 @@
             </div>
           </div>
 
-          <!-- SALARY -->
+          <!-- salary -->
           <div class="form-section">
             <div class="section-label">💰 Compensation</div>
             <div class="form-row">
@@ -450,7 +633,7 @@
                 </select>
               </div>
             </div>
-            <!-- LIVE PREVIEW -->
+            <!-- preview live -->
             <div class="preview-card">
               <p class="preview-label">Live Preview</p>
               <p class="preview-title" id="previewTitle">💼 Job Title</p>
@@ -461,7 +644,7 @@
             </div>
           </div>
 
-          <!-- DESCRIPTION -->
+          <!-- description -->
           <div class="form-section">
             <div class="section-label">📝 Job Details</div>
             <div class="form-group">
@@ -480,12 +663,12 @@
               ></textarea>
             </div>
           </div>
-           <!-- CONTACT DETAILS -->
+           <!-- contact details -->
           <div class="form-section">
             <div class="section-label">📞 Contact Details</div>
 
             <div class="form-row">
-              <!-- EMAIL -->
+              <!-- email -->
               <div class="form-group">
                 <label>Contact Email *</label>
                 <input
@@ -496,7 +679,7 @@
                 />
               </div>
 
-              <!-- PHONE -->
+              <!-- phone -->
               <div class="form-group">
                 <label>Phone Number</label>
                 <input
@@ -509,7 +692,7 @@
               </div>
             </div>
 
-            <!-- ADDRESS -->
+            <!-- Address -->
             <div class="form-group">
               <label>Office Address</label>
               <textarea
@@ -520,12 +703,11 @@
           </div>
 
           <div class="form-submit">
-            <a href="index.html" class="btn-cancel">Cancel</a>
+            <a href="index.php" class="btn-cancel">Cancel</a>
             <button
-              type="button"
+              type="submit"
               class="btn-submit"
-              onclick="window.location.href = 'index.html'"
-            >
+                >
               🚀 Publish Job Listing
             </button>
           </div>
@@ -583,48 +765,36 @@
         }, 100);
       }
     </script>
-  </body>
-</html>
+<script>
+function initMobileNav() {
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  const closeBtn = document.querySelector(".nav-close");
 
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Post a Job</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="jobs.html">Jobs</a>
-      <a href="post-job.html">Post Job</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="register.html">Register</a>
-      <a href="login.html">Login</a>
-    </nav>
-  </header>
-  <main class="page-container">
-    <section class="card">
-      <h1>Post a Job</h1>
-      <form action="../backend/post_job.php" method="post">
-        <label>
-          Job Title
-          <input type="text" name="title" required>
-        </label>
-        <label>
-          Company
-          <input type="text" name="company" required>
-        </label>
-        <label>
-          Description
-          <textarea name="description" rows="6" required></textarea>
-        </label>
-        <button class="button" type="submit">Post Job</button>
-      </form>
-    </section>
-  </main>
-  <script src="js/app.js" defer></script>
-</body>
-</html> -->
+  if (!toggle || !links) return;
+
+  toggle.addEventListener("click", () => {
+    toggle.classList.toggle("open");
+    links.classList.toggle("open");
+  });
+
+  // Close with X button
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      toggle.classList.remove("open");
+      links.classList.remove("open");
+    });
+  }
+
+  // Close when clicking a nav link
+  document.querySelectorAll(".nav-links a").forEach(a => {
+    a.addEventListener("click", () => {
+      toggle.classList.remove("open");
+      links.classList.remove("open");
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initMobileNav);
+</script>
+</html>

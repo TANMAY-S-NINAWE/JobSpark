@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* ── BG MESH ── */
     body::before {
       content: '';
       position: fixed;
@@ -50,7 +49,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11,15,26,0.85);
+      background: rgba(11,15,26,0.95);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
@@ -58,12 +57,12 @@
     nav {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
       align-items: center;
-      gap: 2rem;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
     .nav-logo {
@@ -74,15 +73,16 @@
       text-decoration: none;
       letter-spacing: -0.5px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .nav-logo span { color: var(--text); }
 
     /* CENTER SEARCH */
     .nav-search-wrap {
       position: relative;
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
+      flex: 1;
+      max-width: 480px;
+      margin: 0 1rem;
     }
 
     .nav-search-wrap input {
@@ -145,11 +145,12 @@
     .dropdown-item:hover { background: var(--card-hover); color: var(--text); }
     .dropdown-item .icon { font-size: 1rem; }
 
+    /* DESKTOP NAV LINKS */
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
-      white-space: nowrap;
+      gap: 0.4rem;
+      flex-shrink: 0;
     }
     .nav-links a {
       color: var(--muted);
@@ -159,6 +160,7 @@
       padding: 0.45rem 0.85rem;
       border-radius: 8px;
       transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--text); background: var(--surface); }
     .nav-links .btn-nav {
@@ -168,6 +170,112 @@
       padding: 0.45rem 1.1rem;
     }
     .nav-links .btn-nav:hover { background: #f5b840; color: #0b0f1a; }
+
+    /* ── HAMBURGER ── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 42px;
+      height: 42px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+    .nav-toggle:hover { border-color: var(--accent); }
+
+    .bar {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+      transform-origin: center;
+    }
+
+    .nav-toggle.open .bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle.open .bar:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+    .nav-toggle.open .bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 65px;
+      left: 0;
+      right: 0;
+      background: rgba(11,15,26,0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem 1.5rem;
+      z-index: 99;
+      animation: slideDown 0.2s ease;
+    }
+    .mobile-menu.open { display: block; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-search {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .mobile-search input {
+      width: 100%;
+      padding: 0.7rem 3rem 0.7rem 1.1rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 40px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .mobile-search input:focus { border-color: var(--accent); }
+    .mobile-search input::placeholder { color: var(--muted); }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .mobile-nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      transition: color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .mobile-nav-links a:hover { color: var(--text); background: var(--surface); }
+    .mobile-nav-links .btn-mobile {
+      background: var(--accent);
+      color: #0b0f1a;
+      font-weight: 700;
+      text-align: center;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    .mobile-nav-links .btn-mobile:hover { background: #f5b840; }
 
     /* ── HERO ── */
     .hero {
@@ -198,17 +306,14 @@
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
       font-weight: 900;
       line-height: 1.1;
       letter-spacing: -1px;
       margin-bottom: 1.2rem;
       animation: fadeUp 0.6s 0.1s ease both;
     }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
 
     .hero p {
       font-size: 1.05rem;
@@ -221,53 +326,48 @@
     /* HERO SEARCH BAR */
     .hero-search {
       display: flex;
-      gap: 0;
-      max-width: 620px;
-      margin: 0 auto 1.5rem;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 50px;
-      padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+      gap: 0.6rem;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
       animation: fadeUp 0.6s 0.3s ease both;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .hero-search:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 4px rgba(244,166,35,0.12);
     }
     .hero-search input {
       flex: 1;
-      background: none;
-      border: none;
-      outline: none;
+      padding: 0.85rem 1.3rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       color: var(--text);
       font-family: 'DM Sans', sans-serif;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      min-width: 0;
     }
+    .hero-search input:focus { border-color: var(--accent); }
     .hero-search input::placeholder { color: var(--muted); }
     .hero-search button {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
+      padding: 0.85rem 1.6rem;
+      background: var(--accent);
+      color: #0b0f1a;
       border: none;
-      border-radius: 40px;
-      padding: 0.75rem 1.8rem;
+      border-radius: 12px;
       font-family: 'DM Sans', sans-serif;
-      font-weight: 600;
       font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
+      transition: background 0.2s, transform 0.1s;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .hero-search button:hover {
-      transform: scale(1.03);
-      box-shadow: 0 8px 24px rgba(244,166,35,0.35);
-    }
+    .hero-search button:hover { background: #f5b840; }
+    .hero-search button:active { transform: scale(0.97); }
 
     .hero-stats {
       display: flex;
       justify-content: center;
       gap: 2.5rem;
+      flex-wrap: wrap;
       animation: fadeUp 0.6s 0.4s ease both;
     }
     .stat { text-align: center; }
@@ -314,11 +414,18 @@
     .filters {
       display: flex;
       gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
     }
+    .filters::-webkit-scrollbar { height: 4px; }
+    .filters::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
     .filter-btn {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -330,6 +437,8 @@
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .filter-btn:hover, .filter-btn.active {
       background: var(--accent);
@@ -338,7 +447,7 @@
       font-weight: 600;
     }
 
-    /* SALARY RANGE */
+    /* SALARY / SORT */
     .salary-filter {
       display: flex;
       align-items: center;
@@ -367,8 +476,8 @@
     /* JOB GRID */
     .jobs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
     }
 
     .job-card {
@@ -465,6 +574,7 @@
       justify-content: space-between;
       padding-top: 0.9rem;
       border-top: 1px solid var(--border);
+      gap: 0.75rem;
     }
     .salary {
       font-size: 0.95rem;
@@ -483,6 +593,7 @@
       cursor: pointer;
       transition: all 0.2s;
       text-decoration: none;
+      white-space: nowrap;
     }
     .apply-btn:hover {
       background: var(--accent);
@@ -506,80 +617,133 @@
     }
     .empty-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
 
+    /* PAGINATION */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .pagination button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .pagination button:hover { background: var(--accent); color: #0b0f1a; border-color: var(--accent); }
+    .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pagination button:disabled:hover { background: var(--surface); color: var(--text); border-color: var(--border); }
+    #pageInfo { font-size: 0.88rem; color: var(--muted); }
+
     /* ANIMATIONS */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0b0f1a;
+      color: #8a93a8;
+      padding: 50px 20px 20px;
+      border-top: 1px solid #2a3450;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 30px;
+    }
+    .footer-col h3 { color: #fff; margin-bottom: 15px; font-size: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { text-decoration: none; color: #8a93a8; font-size: 14px; transition: 0.3s; }
+    .footer-col ul li a:hover { color: #f4a623; }
+    .logo { color: #f4a623; font-family: 'Playfair Display', serif; }
+    .logo span { color: #fff; }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid #2a3450;
+      padding-top: 15px;
+      font-size: 14px;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav { grid-template-columns: auto auto; }
+    /* ── RESPONSIVE BREAKPOINTS ── */
+
+    /* Tablet: hide center search, show hamburger */
+    @media (max-width: 900px) {
       .nav-search-wrap { display: none; }
-      .jobs-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* Small tablet adjustments */
+    @media (max-width: 768px) {
       .hero { padding: 3rem 1.5rem 2.5rem; }
       .hero-stats { gap: 1.5rem; }
+      .jobs-section { padding: 0 1.2rem 4rem; }
     }
-    .footer {
-  background: #0b0f1a;
-  color: #8a93a8;
-  padding: 50px 20px 20px;
-  border-top: 1px solid #2a3450;
-}
 
-.footer-container {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 30px;
-}
+    /* Mobile */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; height: 58px; }
+      .nav-logo { font-size: 1.3rem; }
 
-.footer-col h3 {
-  color: #fff;
-  margin-bottom: 15px;
-  font-size: 16px;
-}
+      .hero { padding: 2.5rem 1.2rem 2rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 0.95rem; }
 
-.footer-col ul {
-  list-style: none;
-}
+      .hero-search {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hero-search input,
+      .hero-search button {
+        width: 100%;
+        border-radius: 10px;
+      }
 
-.footer-col ul li {
-  margin-bottom: 8px;
-}
+      .hero-stats { gap: 1rem; }
+      .stat strong { font-size: 1.2rem; }
 
-.footer-col ul li a {
-  text-decoration: none;
-  color: #8a93a8;
-  font-size: 14px;
-  transition: 0.3s;
-}
+      .jobs-grid { grid-template-columns: 1fr; }
 
-.footer-col ul li a:hover {
-  color: #f4a623;
-}
+      .salary-filter { gap: 0.5rem; }
+      .salary-filter select { font-size: 0.8rem; padding: 0.35rem 0.6rem; }
 
-.logo {
-  color: #f4a623;
-  font-family: 'Playfair Display', serif;
-}
+      .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .apply-btn {
+        width: 100%;
+        text-align: center;
+        padding: 0.6rem 1rem;
+      }
 
-.logo span {
-  color: #fff;
-}
+      .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-.footer-bottom {
-  text-align: center;
-  margin-top: 30px;
-  border-top: 1px solid #2a3450;
-  padding-top: 15px;
-  font-size: 14px;
-}
+      .mobile-menu { top: 59px; }
+    }
 
+    @media (max-width: 380px) {
+      .footer-container { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 0.8rem; }
+    }
   </style>
 </head>
 <body>
@@ -587,9 +751,9 @@
 <!-- ── HEADER ── -->
 <header>
   <nav>
-    <a href="index.html" class="nav-logo">Job<span>Spark</span></a>
+    <a href="index.php" class="nav-logo">Job<span>Spark</span></a>
 
-    <!-- CENTER SEARCH WITH DROPDOWN -->
+    <!-- CENTER SEARCH (desktop only) -->
     <div class="nav-search-wrap">
       <input type="text" id="navSearchInput" placeholder="Search jobs, skills, companies..." autocomplete="off">
       <span class="nav-search-arrow" id="dropdownToggle">▾</span>
@@ -605,14 +769,38 @@
       </div>
     </div>
 
-    <div class="nav-links">
+    <!-- DESKTOP NAV LINKS -->
+    <div class="nav-links" id="desktopLinks">
       <a href="jobs.php">Jobs</a>
-      <a href="post-job.html">Post Job</a>
+      <a href="post-job1.php">Post Job</a>
       <a href="dashboard.php">Dashboard</a>
-      <a href="login.html">Login</a>
-      <a href="register.html" class="btn-nav">Register</a>
+      <a href="login1.php">Login</a>
+      <a href="register1.php" class="btn-nav">Register</a>
     </div>
+
+    <!-- HAMBURGER BUTTON -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
   </nav>
+
+  <!-- MOBILE MENU (injected below header, inside <header> for sticky positioning) -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <input type="text" id="mobileSearchInput" placeholder="Search jobs, skills, companies...">
+    </div>
+    <!-- Mobile Links -->
+    <div class="mobile-nav-links">
+      <a href="jobs.php">💼 Jobs</a>
+      <a href="post-job1.php">📝 Post Job</a>
+      <a href="dashboard.php">📊 Dashboard</a>
+      <a href="login1.php">🔐 Login</a>
+      <a href="register1.php" class="btn-mobile">Register Free →</a>
+    </div>
+  </div>
 </header>
 
 <!-- ── HERO ── -->
@@ -640,7 +828,6 @@
     <span class="job-count" id="jobCountLabel">Loading...</span>
   </div>
 
-  <!-- FILTERS -->
   <div class="filters">
     <button class="filter-btn active" onclick="setFilter('all', this)">All Jobs</button>
     <button class="filter-btn" onclick="setFilter('Software', this)">💻 Software</button>
@@ -653,7 +840,7 @@
   </div>
 
   <div class="salary-filter">
-    <label>💰 Salary Filter:</label>
+    <label>💰 Salary:</label>
     <select id="salaryFilter" onchange="renderJobs()">
       <option value="all">All Salaries</option>
       <option value="10">Under ₹10L</option>
@@ -661,7 +848,7 @@
       <option value="20">₹15L – ₹20L</option>
       <option value="21">Above ₹20L</option>
     </select>
-    <label style="margin-left:1rem;">🔃 Sort:</label>
+    <label style="margin-left:0.5rem;">🔃 Sort:</label>
     <select id="sortFilter" onchange="renderJobs()">
       <option value="default">Default</option>
       <option value="salary-high">Salary: High to Low</option>
@@ -670,24 +857,27 @@
     </select>
   </div>
 
-  <!-- GRID -->
   <div class="jobs-grid" id="jobsGrid">
     <div class="loading">
       <div class="loading-spinner"></div>
       <p>Loading jobs from database...</p>
     </div>
   </div>
+
+  <div class="pagination" id="pagination">
+    <button onclick="prevPage()" id="prevBtn">← Previous</button>
+    <span id="pageInfo"></span>
+    <button onclick="nextPage()" id="nextBtn">Next →</button>
+  </div>
 </section>
+
+<!-- ── FOOTER ── -->
 <footer class="footer">
   <div class="footer-container">
-
-    <!-- LOGO + ABOUT -->
     <div class="footer-col">
       <h2 class="logo">Job<span>Spark</span></h2>
-      <p>India’s modern job platform to connect talent with top companies. Find jobs, hire faster, grow careers.</p>
+      <p>India's modern job platform to connect talent with top companies. Find jobs, hire faster, grow careers.</p>
     </div>
-
-    <!-- JOB CATEGORIES -->
     <div class="footer-col">
       <h3>Popular Jobs</h3>
       <ul>
@@ -698,8 +888,6 @@
         <li><a href="#">Fresher Jobs</a></li>
       </ul>
     </div>
-
-    <!-- CITIES -->
     <div class="footer-col">
       <h3>Jobs by City</h3>
       <ul>
@@ -710,40 +898,34 @@
         <li><a href="#">Jobs in Pune</a></li>
       </ul>
     </div>
-
-    <!-- COMPANY -->
     <div class="footer-col">
       <h3>Company</h3>
       <ul>
-        <li><a href="about_us.html">About Us</a></li>
-        <li><a href="Careers.html">Careers</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="post-job.html">Post a Job</a></li>
+        <li><a href="about_us1.php">About Us</a></li>
+        <li><a href="Careers1.php">Careers</a></li>
+        <li><a href="contact1.php">Contact</a></li>
+        <li><a href="post-job1.php">Post a Job</a></li>
       </ul>
     </div>
-
-    <!-- LEGAL -->
     <div class="footer-col">
       <h3>Legal</h3>
       <ul>
-        <li><a href="privacy_policy.html">Privacy Policy</a></li>
-        <li><a href="Terms&Conditions.html">Terms & Conditions</a></li>
+        <li><a href="privacy_policy1.php">Privacy Policy</a></li>
+        <li><a href="Terms&Conditions1.php">Terms & Conditions</a></li>
       </ul>
     </div>
-
   </div>
-
-  <!-- BOTTOM -->
   <div class="footer-bottom">
     <p>© 2026 JobSpark. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
-  // ── STATE ──
   let allJobs = [];
   let activeFilter = 'all';
   let searchQuery = '';
+  let currentPage = 1;
+  const jobsPerPage = 20;
 
   const EMOJIS = {
     'Software': '💻', 'Frontend': '🎨', 'Backend': '⚙️', 'Full Stack': '🚀',
@@ -773,52 +955,46 @@
     return match ? parseFloat(match[0]) : 0;
   }
 
-  // ── FETCH FROM DB ──
   async function fetchJobs() {
     try {
-      const res = await fetch('../backend/get_jobs.php');
+      const res = await fetch('get_jobs.php');
       const data = await res.json();
       allJobs = data;
       document.getElementById('totalCount').textContent = allJobs.length + '+';
       renderJobs();
     } catch (err) {
-      // Fallback demo data if backend unreachable
       allJobs = [
-        { id:1, title:'Software Engineer', company:'TechWorks Solutions', salary:'₹12,00,000', location:'India' },
-        { id:2, title:'Frontend Developer', company:'BrightBridge Innovations', salary:'₹9,50,000', location:'India' },
-        { id:3, title:'Backend Developer', company:'Nexa Digital', salary:'₹11,00,000', location:'India' },
-        { id:4, title:'Data Analyst', company:'Infynity Systems', salary:'₹8,50,000', location:'India' },
-        { id:5, title:'DevOps Engineer', company:'Quantum Leap Tech', salary:'₹16,00,000', location:'India' },
-        { id:6, title:'UI/UX Designer', company:'SparkFlow IT', salary:'₹10,50,000', location:'India' },
+        { id:1, title:'Software Engineer', company:'TechWorks Solutions', salary:'₹12,00,000', location:'Bangalore' },
+        { id:2, title:'Frontend Developer', company:'BrightBridge Innovations', salary:'₹9,50,000', location:'Mumbai' },
+        { id:3, title:'Backend Developer', company:'Nexa Digital', salary:'₹11,00,000', location:'Pune' },
+        { id:4, title:'Data Analyst', company:'Infynity Systems', salary:'₹8,50,000', location:'Hyderabad' },
+        { id:5, title:'DevOps Engineer', company:'Quantum Leap Tech', salary:'₹16,00,000', location:'Delhi' },
+        { id:6, title:'UI/UX Designer', company:'SparkFlow IT', salary:'₹10,50,000', location:'Chennai' },
+        { id:7, title:'Mobile Developer', company:'AppCraft India', salary:'₹13,00,000', location:'Bangalore' },
+        { id:8, title:'Machine Learning Engineer', company:'AI Ventures', salary:'₹22,00,000', location:'Mumbai' },
       ];
+      document.getElementById('totalCount').textContent = allJobs.length + '+';
       renderJobs();
     }
   }
 
-  // ── RENDER ──
-  function renderJobs() {
-    const grid = document.getElementById('jobsGrid');
+  function getFilteredJobs() {
     const salaryVal = document.getElementById('salaryFilter').value;
     const sortVal = document.getElementById('sortFilter').value;
-
     let jobs = [...allJobs];
 
-    // Search filter
     if (searchQuery) {
-  jobs = jobs.filter(j => 
-    j.title.toLowerCase().includes(searchQuery) ||
-    j.company.toLowerCase().includes(searchQuery) ||
-    (j.location && j.location.toLowerCase().includes(searchQuery)) ||
-    (j.tags && j.tags.some(tag => tag.toLowerCase().includes(searchQuery)))
-  );
-}
+      jobs = jobs.filter(j =>
+        j.title.toLowerCase().includes(searchQuery) ||
+        j.company.toLowerCase().includes(searchQuery) ||
+        (j.location && j.location.toLowerCase().includes(searchQuery))
+      );
+    }
 
-    // Category filter
     if (activeFilter !== 'all') {
       jobs = jobs.filter(j => j.title.toLowerCase().includes(activeFilter.toLowerCase()));
     }
 
-    // Salary filter
     if (salaryVal !== 'all') {
       jobs = jobs.filter(j => {
         const s = parseSalary(j.salary);
@@ -829,20 +1005,32 @@
       });
     }
 
-    // Sort
-    if (sortVal === 'salary-high') jobs.sort((a,b) => parseSalary(b.salary) - parseSalary(a.salary));
-    if (sortVal === 'salary-low') jobs.sort((a,b) => parseSalary(a.salary) - parseSalary(b.salary));
-    if (sortVal === 'az') jobs.sort((a,b) => a.title.localeCompare(b.title));
+    if (sortVal === 'salary-high') jobs.sort((a, b) => parseSalary(b.salary) - parseSalary(a.salary));
+    if (sortVal === 'salary-low') jobs.sort((a, b) => parseSalary(a.salary) - parseSalary(b.salary));
+    if (sortVal === 'az') jobs.sort((a, b) => a.title.localeCompare(b.title));
+
+    return jobs;
+  }
+
+  function renderJobs() {
+    const grid = document.getElementById('jobsGrid');
+    const jobs = getFilteredJobs();
+    const totalPages = Math.ceil(jobs.length / jobsPerPage);
+
+    if (currentPage > totalPages) currentPage = 1;
+
+    const paginatedJobs = jobs.slice((currentPage - 1) * jobsPerPage, currentPage * jobsPerPage);
 
     document.getElementById('jobCountLabel').textContent = `${jobs.length} jobs found`;
 
     if (jobs.length === 0) {
       grid.innerHTML = `<div class="empty-state"><span class="empty-icon">🔍</span><p>No jobs found. Try a different search or filter.</p></div>`;
+      updatePagination(0, 0);
       return;
     }
 
-    grid.innerHTML = jobs.map((job, i) => `
-      <div class="job-card" style="animation-delay:${i * 0.04}s">
+    grid.innerHTML = paginatedJobs.map((job, i) => `
+      <div class="job-card">
         <div class="card-top">
           <div class="company-logo">${getInitials(job.company)}</div>
           ${i < 5 ? '<span class="job-new">New</span>' : ''}
@@ -856,17 +1044,43 @@
         </div>
         <div class="card-footer">
           <span class="salary">${job.salary}<small style="color:var(--muted);font-weight:400">/yr</small></span>
-          <a href="jobs.html?id=${job.id}" class="apply-btn">Apply Now →</a>
+          <a href="jobs.php?id=${job.id}" class="apply-btn">Apply Now →</a>
         </div>
       </div>
     `).join('');
+
+    updatePagination(currentPage, totalPages);
   }
 
-  // ── FILTER ──
+  function updatePagination(current, totalPages) {
+    document.getElementById('pageInfo').textContent = `Page ${totalPages === 0 ? 0 : current} of ${totalPages}`;
+    document.getElementById('prevBtn').disabled = current <= 1;
+    document.getElementById('nextBtn').disabled = current >= totalPages || totalPages === 0;
+  }
+
+  function prevPage() {
+    if (currentPage > 1) {
+      currentPage--;
+      renderJobs();
+      document.querySelector('.jobs-section').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function nextPage() {
+    const jobs = getFilteredJobs();
+    const totalPages = Math.ceil(jobs.length / jobsPerPage);
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderJobs();
+      document.querySelector('.jobs-section').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   function setFilter(filter, btn) {
     activeFilter = filter;
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    currentPage = 1;
     renderJobs();
   }
 
@@ -875,11 +1089,12 @@
     searchQuery = '';
     document.getElementById('navSearchInput').value = cat;
     document.getElementById('searchDropdown').classList.remove('open');
+    currentPage = 1;
     renderJobs();
   }
 
-  // ── SEARCH ──
   function doSearch() {
+    currentPage = 1;
     const q = document.getElementById('heroSearchInput').value.trim().toLowerCase();
     searchQuery = q;
     activeFilter = 'all';
@@ -889,23 +1104,31 @@
     document.querySelector('.jobs-section').scrollIntoView({ behavior: 'smooth' });
   }
 
+  // Hero search on Enter
   document.getElementById('heroSearchInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') doSearch();
   });
 
+  // Desktop nav search
   document.getElementById('navSearchInput').addEventListener('input', e => {
     searchQuery = e.target.value.trim().toLowerCase();
+    currentPage = 1;
     renderJobs();
   });
-
   document.getElementById('navSearchInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      document.getElementById('searchDropdown').classList.remove('open');
-      renderJobs();
-    }
+    if (e.key === 'Enter') document.getElementById('searchDropdown').classList.remove('open');
   });
 
-  // DROPDOWN TOGGLE
+  
+  document.getElementById('mobileSearchInput').addEventListener('input', e => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    currentPage = 1;
+    renderJobs();
+    
+    document.getElementById('heroSearchInput').value = e.target.value;
+  });
+
+  
   document.getElementById('dropdownToggle').addEventListener('click', () => {
     document.getElementById('searchDropdown').classList.toggle('open');
   });
@@ -918,14 +1141,41 @@
     }
   });
 
-  // ── INIT ──
+
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  navToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+ 
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('header')) {
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) {
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+    }
+  });
+
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('success') === 'job_posted') {
+    alert("✅ Job posted successfully!");
+  }
+
   fetchJobs();
-const params = new URLSearchParams(window.location.search);
-
-if (params.get('success') === 'job_posted') {
-  alert("✅ Job posted successfully!");
-}
-
 </script>
 </body>
 </html>
